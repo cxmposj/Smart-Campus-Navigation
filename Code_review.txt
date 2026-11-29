@@ -11,3 +11,42 @@ I reviewed the campus graph code to see how buildings and connections are added 
 # Follow-Up
 
 The shortest-path and graph connectivity features were not shown in the CampusGraph.cpp file I looked through. I would like to check if those features are included in another file and make sure that they are connected to the main program. 
+
+# Review 2: Facility Loading and Hash Table
+Team Member: Adeoluwa Olukotun
+Code made by Jose Campos
+Date: November 29, 2026
+Version reviewed: main at 9db385fae74e1c74bb92f4fe403e79bbc698db28
+Files: include/HashTable.h, src/HashTable.cpp, and the facility-loading functions in src/main.cpp
+
+# Review Summary
+
+I reviewed how facilities are added, searched, and checked for duplicates. addFac() and searchFac() both change IDs to uppercase before hashing. They use linear probing and stop after checking the table capacity, so a full table does not cause an endless loop. addFac() updates the entry count and collision count only when a new facility is stored. A rejected duplicate does not change those counts.
+
+I also checked loadFacilities(). It checks the ID format, required fields, duplicate IDs, and whether the building exists before adding a facility. The accepted facility is then added to the vector so it can be displayed in file order.
+
+# Findings and Suggested Changes
+
+1. Preserve empty fields at the end of a facility record.
+   Location: src/main.cpp, splitFacilityLine(), lines 32-41, and the field-count check at lines 76-80.
+   The getline loop drops an empty field after a final |. For example, F099|Review Room|Library|Study| is treated as four fields even though it has five. If Library exists and F099 is unused, the loader accepts this malformed record.
+   Suggested change: preserve the trailing empty field, then require exactly four nonempty fields. Check a normal record, an extra trailing separator, and an empty category.
+   Status: Open. This review does not change the implementation.
+
+2. Print the load summary when the facility file is missing.
+   Location: src/main.cpp, loadFacilities(), lines 55-57.
+   The missing-file branch prints an error and returns before the summary. The requirements ask for a summary after each file.
+   Suggested change: also print the filename, zero accepted/rejected records, and the current table diagnostics before returning.
+   Status: Open.
+
+# Review Method
+
+This was a source-code review against the file-validation and hash-table requirements. No new build or runtime tests were run for this review. The suggested checks above still need to be run after the fixes.
+
+# Follow-Up to Review 1
+
+The earlier graph follow-up is resolved: findShortestPath(), displayShortestPath(), and displayConnectivityReport() are in src/CampusGraph.cpp. Menu options 8 and 17 call the display functions in src/main.cpp. The menu connection was merged in pull request #3:
+https://github.com/cxmposj/Smart-Campus-Navigation/pull/3
+
+Jose's original review above has been kept unchanged.
+
