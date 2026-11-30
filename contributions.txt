@@ -20,6 +20,8 @@ Rodney Amuebie:
 - Added department statistics, including total departments, leaves, and tree height.
 - Tested normal operations and error cases.
 - Documented all 12 DepartmentTree test results in testing_results.txt.
+- Integrated the DepartmentTree functionality into the main program menu.
+- Helped connect the department functionality with the other project components and tested the integrated program.
 
 Adeoluwa Olukotun:
 - Implemented the CampusGraph class using an adjacency list.

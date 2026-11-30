@@ -212,3 +212,18 @@ Total collisions: 9
 - Collision handling: Passed
 
 
+# Rodney Amuebie - Final Integration Verification
+
+1. Final Project Compilation - PASS
+   Successfully compiled all source files using g++ with C++17.
+
+2. Main Menu Execution - PASS
+   Program launched successfully and displayed the main menu.
+
+3. DepartmentTree Integration - PASS
+   Department hierarchy and department search worked correctly.
+
+4. Program Exit - PASS
+   Program exited normally.
+
+OVERALL RESULT: FINAL INTEGRATION VERIFICATION PASSED
