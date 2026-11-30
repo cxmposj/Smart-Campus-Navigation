@@ -50,3 +50,31 @@ https://github.com/cxmposj/Smart-Campus-Navigation/pull/3
 
 Jose's original review above has been kept unchanged.
 
+# Review 3: Department Tree
+Team Member: Rodney Amuebie  
+Code made by: Rodney Amuebie  
+Files: include/DepartmentTree.h, src/DepartmentTree.cpp, and department menu options in src/main.cpp
+
+# Review Summary
+
+I reviewed the department tree functionality, including how departments are added, searched, and displayed. The tree starts with University as the root and organizes the colleges and departments under their correct parent departments.
+
+I also checked the traversal features. Preorder displays the parent before its children, while postorder displays the children before the parent. The level-order traversal displays departments one level at a time. The department statistics feature also provides information about the tree structure.
+
+# Testing and Results
+
+I tested the preorder and postorder menu options after connecting them to the main program. Both worked correctly and displayed the departments in the expected order.
+
+- Preorder traversal: Passed
+- Postorder traversal: Passed
+- Department hierarchy: Previously tested successfully
+- Department search: Previously tested successfully
+- Program compilation: Successful
+
+# Findings and Suggested Changes
+
+No issues were found during the latest traversal tests. Both menu options are now connected to the DepartmentTree functions in the main program.
+
+# Review Method
+
+I reviewed the DepartmentTree functionality and tested the traversal options through the main program. The project compiled successfully using C++17,

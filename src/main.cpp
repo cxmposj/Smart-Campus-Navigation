@@ -453,15 +453,17 @@ int main() {
                 departmentTree.displayTree();
                 break;
 
-            case 12: {                                    // For preorder traversal
+            case 12: {
+    // Preorder traversal
+    departmentTree.displayPreorder();
+    break;
+}
 
-                break;
-            }
-
-            case 13: {                                    // This is for the postorder traversal
-
-                break;
-            }
+            case 13: {
+    // Postorder traversal
+    departmentTree.displayPostorder();
+    break;
+}
 
             case 14: {                                    // The level-order traversal displaymenu
 
